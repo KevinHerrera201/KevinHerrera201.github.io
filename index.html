@@ -4,33 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KALB Dev | Sistemas a la medida para negocios en Guatemala</title>
-<meta name="description" content="Puntos de venta, tiendas en línea, agendas y apps hechos a la medida. Prueba una caja aquí mismo y arma tu cotización.">
+<meta name="description" content="Diseñamos y construimos el sistema que lleva cada venta de la caja a la bodega, a tu tienda en línea y a tu teléfono.">
 <link rel="canonical" href="https://kevinherrera201.github.io/">
-<meta name="theme-color" content="#1E4396">
+<meta name="theme-color" content="#1D45B8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_GT">
 <meta property="og:url" content="https://kevinherrera201.github.io/">
-<meta property="og:title" content="KALB Dev | Sistemas a la medida">
-<meta property="og:description" content="La venta, el inventario y la tienda en línea de tu negocio, conectados.">
+<meta property="og:title" content="KALB Dev | Una venta mueve todo tu negocio">
+<meta property="og:description" content="Sistemas a la medida: caja, bodega, tienda en línea y reportes conectados.">
 <meta property="og:image" content="https://kevinherrera201.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
 </head>
-<body>
+<body class="inicio">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="marca" viewBox="28 18 570 418"><g fill="none" stroke="currentColor" stroke-width="44"><path d="M55 224V94A51 51 0 0 1 106 43H266C313 43 354 85 354 130C354 165 337 196 303 228C269 260 215 285.5 162 285.5"/><path d="M58.5 346C58.5 273.5 134.5 201 221.5 201C300 201 368.5 244.5 368.5 312C368.5 361 330 411 267.5 411H97A38.5 38.5 0 0 1 58.5 372.5Z"/><path d="M453.5 104.5 570 226 451 352" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="162" cy="285.5" r="22" fill="currentColor"/></symbol></svg>
 
-<header class="barra">
+<header class="barra" data-tono="claro">
   <a class="logo" href="#inicio" aria-label="KALB Dev, inicio"><svg aria-hidden="true"><use href="#marca"/></svg><span>KALB Dev</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   <nav id="menu" class="menu" aria-label="Principal">
-    <a href="#referencia">Vale's Store</a>
-    <a href="#sistemas">Sistemas</a>
+    <a href="#trabajo">Trabajo</a>
+    <a href="#probar">Pruébalo</a>
     <a href="#servicios">Servicios</a>
     <a href="#proceso">Cómo trabajamos</a>
     <a class="menu-cta" href="#cotizar">Cotizar</a>
@@ -39,10 +37,54 @@
 
 <main id="contenido">
 
-<section class="portada" id="inicio">
-  <div class="portada-texto">
-    <h1 id="titular">Vendes un taladro y tu inventario ya lo sabe.</h1>
-    <p class="bajada">Hacemos sistemas a la medida que conectan la caja, la bodega y la tienda en línea de tu negocio.</p>
+<section class="viaje" id="inicio" aria-label="El recorrido de una venta">
+  <div class="viaje-fijo">
+    <div class="fondos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <canvas id="papel3d" aria-hidden="true"></canvas>
+    <div class="parada activa" data-lado="izq">
+      <h1><span>Una venta</span> <span>mueve todo</span> <span>tu negocio</span></h1>
+      <p>Diseñamos y construimos el sistema que la lleva de la caja a la bodega, a tu tienda en línea y a tu teléfono.</p>
+      <div class="acciones"><a class="boton" href="#cotizar">Cotizar mi sistema</a><a class="enlace" href="#trabajo">Ver nuestro trabajo</a></div>
+    </div>
+    <article class="parada" data-lado="izq"><h2>Se cobra en la caja</h2><p>Con el precio correcto, la forma de pago que sea y el comprobante listo para enviarse por WhatsApp.</p></article>
+    <article class="parada" data-lado="der"><h2>Se descuenta en la bodega</h2><p>Cada talla, color o pieza baja sola. Sabes qué pedir antes de que falte.</p></article>
+    <article class="parada" data-lado="izq"><h2>Se actualiza en tu tienda en línea</h2><p>Nadie compra algo que ya se vendió en el mostrador.</p></article>
+    <article class="parada" data-lado="der"><h2>Y tú lo ves donde estés</h2><p>Cuánto se vendió, qué se mueve más y qué hay que pedir. Sin llamar a nadie.</p></article>
+    <p class="aviso-datos">Los datos del papel son de ejemplo</p>
+  </div>
+</section>
+
+<section class="declara">
+  <p class="gran">Los programas genéricos te piden cambiar tu forma de trabajar. Nosotros estudiamos la tuya y construimos el sistema alrededor de ella.</p>
+</section>
+
+<section class="destacado" id="trabajo" aria-labelledby="t-vales">
+  <a class="destacado-enlace" href="caso-vales-store.html">
+    <div class="escenario">
+      <img class="lap" src="img/vales-inicio.webp" width="1600" height="1000" alt="Portada de la tienda en línea de Vale's Store" loading="lazy">
+      <img class="cel" src="img/vales-m-producto.webp" width="640" height="1385" alt="Ficha de una prenda de Vale's Store en un celular" loading="lazy">
+    </div>
+    <div class="destacado-texto"><h2 id="t-vales">Vale's Store</h2><p>Dos tiendas de ropa en Chimaltenango y una tienda en línea que muestra lo que hay en cada una.</p><span class="boton">Leer el caso</span></div>
+  </a>
+</section>
+
+<section class="voces" id="voces" hidden aria-labelledby="t-voces"><h2 id="t-voces">Lo que dicen nuestros clientes</h2><div id="voces-lista"></div></section>
+
+<section class="indice" aria-labelledby="t-indice">
+  <div class="indice-intro"><h2 id="t-indice">Otros sistemas que construimos</h2><p>Son demostraciones con datos de ejemplo. Pídenos verlas en vivo.</p></div>
+  <ul class="filas">
+    <li><details name="sis"><summary><span>Cafetería</span><small>Punto de venta y barra</small></summary><div class="ficha"><p>El pedido se toma en mesa o para llevar, con tamaño, leche y extras. Aparece en la barra al instante y los reportes muestran la hora pico y lo más vendido.</p><img src="img/cafe-reportes.webp" width="1600" height="1000" alt="Reportes del día de la cafetería con ventas por hora" loading="lazy"></div></details></li>
+    <li><details name="sis"><summary><span>Centro clínico</span><small>Agenda médica</small></summary><div class="ficha"><p>Recepción agenda por especialidad y cada médico recibe sus citas, sus pacientes y el historial. Nadie llama para preguntar quién sigue.</p><img src="img/clinica-agenda.webp" width="1600" height="1000" alt="Agenda del día del centro clínico" loading="lazy"></div></details></li>
+    <li><details name="sis"><summary><span>FerreteriApp</span><small>Inventario y ventas</small></summary><div class="ficha"><p>Catálogo por código, ventas con NIT e IVA, entradas de mercadería y aviso de existencias bajas, en la computadora del mostrador y en el celular.</p><img src="img/ferre-inventario.webp" width="1600" height="1000" alt="Gestión de inventario de FerreteriApp" loading="lazy"></div></details></li>
+    <li><details name="sis"><summary><span>App de ventas</span><small>Android, sin internet</small></summary><div class="ficha"><p>Registra cada venta, lleva la comisión de quien vendió y genera reportes. Todo se guarda en el teléfono, así que funciona sin conexión.</p><div class="dos"><img src="img/ventas-historial.webp" width="640" height="1385" alt="Historial de ventas del día con comisiones" loading="lazy"><img src="img/ventas-admin.webp" width="640" height="1385" alt="Resumen de ventas y productos más vendidos" loading="lazy"></div></div></details></li>
+  </ul>
+  <div class="vista" aria-hidden="true"><img data-src="img/cafe-reportes.webp" alt=""><img data-src="img/clinica-agenda.webp" alt=""><img data-src="img/ferre-inventario.webp" alt=""><img data-src="img/ventas-admin.webp" alt=""></div>
+</section>
+
+<section class="probar" id="probar" aria-labelledby="titular">
+  <div class="probar-texto">
+    <h2 id="titular">Vendes un taladro y tu inventario ya lo sabe.</h2>
+    <p>No te lo contamos: pruébalo. Elige tu negocio y haz una venta.</p>
     <fieldset class="rubros">
       <legend>Mira cómo se vería en tu negocio</legend>
       <label><input type="radio" name="rubro" value="ferreteria" checked><span>Ferretería</span></label>
@@ -50,12 +92,7 @@
       <label><input type="radio" name="rubro" value="cafeteria"><span>Cafetería</span></label>
       <label><input type="radio" name="rubro" value="clinica"><span>Clínica</span></label>
     </fieldset>
-    <div class="acciones">
-      <a class="boton" href="#cotizar">Armar mi cotización</a>
-      <a class="enlace" href="#referencia">Ver un sistema funcionando</a>
-    </div>
   </div>
-
   <div class="demo" role="group" aria-label="Demostración interactiva con datos de ejemplo">
     <div class="caja">
       <div class="caja-cabeza"><strong id="caja-nombre">Caja</strong><span>Datos de ejemplo</span></div>
@@ -83,37 +120,6 @@
   </div>
 </section>
 
-<section class="caso" id="referencia" aria-labelledby="t-caso">
-  <div class="caso-intro">
-    <h2 id="t-caso">Una referencia que puedes visitar ahora mismo</h2>
-    <p>Vale's Store tiene dos tiendas de ropa en Chimaltenango y una tienda en línea con dominio propio, hecha por nosotros. No te pedimos que nos creas: entra y úsala.</p>
-    <a class="boton oscuro" href="https://valesstoregt.com" target="_blank" rel="noopener">Visitar valesstoregt.com</a>
-  </div>
-  <div class="caso-cuerpo">
-    <div class="caso-escena" data-paso="1">
-      <figure class="pantalla activa" data-paso="1"><img src="img/vales-tienda.webp" width="1600" height="1000" alt="Catálogo en línea de Vale's Store con prendas, precios y existencias por tienda" loading="lazy"></figure>
-      <figure class="pantalla" data-paso="2"><img src="img/vales-pedidos.webp" width="1600" height="840" alt="Diseño de la pantalla de pedidos en línea con su estado y total" loading="lazy"></figure>
-      <figure class="pantalla" data-paso="3"><img src="img/vales-venta.webp" width="1600" height="840" alt="Diseño del punto de venta con catálogo, carrito y formas de pago" loading="lazy"></figure>
-      <img class="caso-movil" src="img/vales-movil.webp" width="640" height="1385" alt="La tienda de Vale's Store en un celular" loading="lazy">
-    </div>
-    <div class="caso-pasos">
-      <article data-paso="1"><h3>La clienta elige en línea</h3><img class="solo-movil" src="img/vales-tienda.webp" width="1600" height="1000" alt="Catálogo en línea de Vale's Store" loading="lazy"><p>Ve precios, tallas y en qué tienda hay cada prenda. Arma su bolsa y manda una solicitud, sin crear cuenta ni pagar en línea.</p></article>
-      <article data-paso="2"><h3>La tienda recibe la solicitud</h3><img class="solo-movil" src="img/vales-pedidos.webp" width="1600" height="840" alt="Diseño de la pantalla de pedidos en línea" loading="lazy"><p>Llega a la tableta de la caja. Una asesora confirma por WhatsApp y prepara las prendas para recoger o enviar.</p></article>
-      <article data-paso="3"><h3>La caja cobra y descuenta</h3><img class="solo-movil" src="img/vales-venta.webp" width="1600" height="840" alt="Diseño del punto de venta" loading="lazy"><p>Cada tienda vende desde su tableta con su propio inventario. El comprobante sale en PDF y se manda por WhatsApp.</p><p class="nota">Las pantallas de caja son del diseño, con datos de ejemplo.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="voces" id="voces" hidden aria-labelledby="t-voces"><h2 id="t-voces">Lo que dicen nuestros clientes</h2><div id="voces-lista"></div></section>
-
-<section class="sistemas" id="sistemas" aria-labelledby="t-sis">
-  <div class="sistemas-intro"><h2 id="t-sis">Cada negocio trabaja distinto. Su sistema también.</h2><p>Estas son demostraciones que puedes pedirnos ver en vivo. Los nombres y montos son de ejemplo.</p></div>
-  <article class="panel p-cafe"><div><h3>Cafetería</h3><p>El pedido se toma en mesa o para llevar, con tamaño, leche y extras. Aparece en la barra al instante y los reportes muestran la hora pico y lo más vendido.</p></div><img src="img/cafe-reportes.webp" width="1600" height="1000" alt="Reportes del día de la cafetería con ventas por hora" loading="lazy"></article>
-  <article class="panel p-clinica"><div><h3>Centro clínico</h3><p>Recepción agenda por especialidad y cada médico recibe sus citas, sus pacientes y el historial. Nadie llama para preguntar quién sigue.</p></div><img src="img/clinica-agenda.webp" width="1600" height="1000" alt="Agenda del día del centro clínico" loading="lazy"></article>
-  <article class="panel p-ferre"><div><h3>FerreteriApp</h3><p>Catálogo por código, ventas con NIT e IVA, entradas de mercadería y aviso de existencias bajas. La misma app en la computadora del mostrador y en el celular de bodega.</p></div><div class="doble"><img src="img/ferre-inventario.webp" width="1600" height="1000" alt="Gestión de inventario de FerreteriApp" loading="lazy"><img class="tel" src="img/ferre-venta-m.webp" width="640" height="1385" alt="Venta de FerreteriApp en el celular" loading="lazy"></div></article>
-  <article class="panel p-ventas"><div><h3>App de ventas para Android</h3><p>Registra cada venta, lleva la comisión de quien vendió y genera reportes. Guarda todo en el teléfono, así que sigue funcionando sin internet.</p></div><div class="telefonos"><img src="img/ventas-historial.webp" width="640" height="1385" alt="Historial de ventas del día con comisiones" loading="lazy"><img src="img/ventas-admin.webp" width="640" height="1385" alt="Resumen de ventas y productos más vendidos" loading="lazy"></div></article>
-</section>
-
 <section class="servicios" id="servicios" aria-labelledby="t-serv">
   <div><h2 id="t-serv">Qué podemos hacer por ti</h2><p>Trabajamos con Kotlin, React, React Native, Next.js, Node.js, .NET, PostgreSQL, SQL Server, Supabase y Cloudflare. Elegimos según tu negocio, no al revés.</p></div>
   <div class="lista">
@@ -125,7 +131,6 @@
     <details name="serv"><summary>Consultoría técnica</summary><p>Revisamos lo que tienes y te decimos qué conviene mejorar, reemplazar o dejar igual.</p></details>
   </div>
 </section>
-
 <section class="proceso" id="proceso" aria-labelledby="t-proc">
   <h2 id="t-proc">De la primera plática a tu sistema en marcha</h2>
   <ol>
@@ -135,7 +140,6 @@
     <li><h3>Entregamos</h3><p>Instalamos, capacitamos a tu equipo y damos soporte.</p></li>
   </ol>
 </section>
-
 <section class="cotizar" id="cotizar" aria-labelledby="t-cot">
   <div class="cot-form">
     <h2 id="t-cot">Arma tu sistema</h2>
@@ -175,13 +179,12 @@
     <p class="tk-pie">Costo: lo definimos contigo después de escucharte.</p>
   </div>
 </section>
-
-<section class="contacto" aria-labelledby="t-con"><h2 id="t-con">¿Prefieres platicarlo?</h2>
-  <div><a href="https://wa.me/message/4KDMZQ44EWJII1" target="_blank" rel="noopener">Escribir por WhatsApp</a><a href="mailto:kh2905495@gmail.com">Enviar un correo</a><a href="https://www.linkedin.com/in/kevin-eliazar-herrera-alburez-b45763218" target="_blank" rel="noopener">Ver LinkedIn</a></div>
-</section>
 </main>
 
-<footer><a class="logo" href="#inicio" aria-label="KALB Dev, volver arriba"><svg aria-hidden="true"><use href="#marca"/></svg><span>KALB Dev</span></a><p>Software a la medida, hecho en Guatemala. 2026</p></footer>
-<script src="app.js"></script>
+<footer>
+  <div class="pie-alto"><p>¿Prefieres platicarlo?</p><div><a href="https://wa.me/message/4KDMZQ44EWJII1" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:kh2905495@gmail.com">Correo</a><a href="https://www.linkedin.com/in/kevin-eliazar-herrera-alburez-b45763218" target="_blank" rel="noopener">LinkedIn</a></div></div>
+  <div class="pie-marca" aria-hidden="true">KALB Dev</div>
+  <p class="pie-bajo">Software a la medida, hecho en Guatemala. 2026</p>
+</footer>
 </body>
 </html>

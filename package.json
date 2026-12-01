@@ -1,0 +1,13 @@
+{
+  "name": "kalb-dev-web",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/app.js src/escena.js --bundle --splitting --format=esm --minify --target=es2022 --outdir=js",
+    "dev": "esbuild src/app.js src/escena.js --bundle --splitting --format=esm --target=es2022 --outdir=js --watch --servedir=. --serve=127.0.0.1:8770"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "lenis": "1.3.30",
+    "three": "0.186.1"
+  }
+}
