@@ -6,7 +6,7 @@
 <title>KALB Dev | Sistemas a la medida para negocios en Guatemala</title>
 <meta name="description" content="Diseñamos y construimos el sistema que lleva cada venta de la caja a la bodega, a tu tienda en línea y a tu teléfono.">
 <link rel="canonical" href="https://kevinherrera201.github.io/">
-<meta name="theme-color" content="#1D45B8">
+<meta name="theme-color" content="#C9D3DD">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_GT">
 <meta property="og:url" content="https://kevinherrera201.github.io/">
@@ -15,6 +15,7 @@
 <meta property="og:image" content="https://kevinherrera201.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/host.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="js/app.js"></script>
@@ -23,10 +24,10 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="marca" viewBox="28 18 570 418"><g fill="none" stroke="currentColor" stroke-width="44"><path d="M55 224V94A51 51 0 0 1 106 43H266C313 43 354 85 354 130C354 165 337 196 303 228C269 260 215 285.5 162 285.5"/><path d="M58.5 346C58.5 273.5 134.5 201 221.5 201C300 201 368.5 244.5 368.5 312C368.5 361 330 411 267.5 411H97A38.5 38.5 0 0 1 58.5 372.5Z"/><path d="M453.5 104.5 570 226 451 352" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="162" cy="285.5" r="22" fill="currentColor"/></symbol></svg>
 
-<header class="barra" data-tono="claro">
+<header class="barra" data-tono="oscuro">
   <a class="logo" href="#inicio" aria-label="KALB Dev, inicio"><svg aria-hidden="true"><use href="#marca"/></svg><span>KALB Dev</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-  <nav id="menu" class="menu" aria-label="Principal">
+  <nav id="menu" class="menu vidrio" data-liquido="56" data-velo="7" aria-label="Principal">
     <a href="#trabajo">Trabajo</a>
     <a href="#probar">Pruébalo</a>
     <a href="#servicios">Servicios</a>
@@ -39,17 +40,16 @@
 
 <section class="viaje" id="inicio" aria-label="El recorrido de una venta">
   <div class="viaje-fijo">
-    <div class="fondos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <canvas id="papel3d" aria-hidden="true"></canvas>
     <div class="parada activa" data-lado="izq">
       <h1><span>Una venta</span> <span>mueve todo</span> <span>tu negocio</span></h1>
       <p>Diseñamos y construimos el sistema que la lleva de la caja a la bodega, a tu tienda en línea y a tu teléfono.</p>
       <div class="acciones"><a class="boton" href="#cotizar">Cotizar mi sistema</a><a class="enlace" href="#trabajo">Ver nuestro trabajo</a></div>
     </div>
-    <article class="parada" data-lado="izq"><h2>Se cobra en la caja</h2><p>Con el precio correcto, la forma de pago que sea y el comprobante listo para enviarse por WhatsApp.</p></article>
-    <article class="parada" data-lado="der"><h2>Se descuenta en la bodega</h2><p>Cada talla, color o pieza baja sola. Sabes qué pedir antes de que falte.</p></article>
-    <article class="parada" data-lado="izq"><h2>Se actualiza en tu tienda en línea</h2><p>Nadie compra algo que ya se vendió en el mostrador.</p></article>
-    <article class="parada" data-lado="der"><h2>Y tú lo ves donde estés</h2><p>Cuánto se vendió, qué se mueve más y qué hay que pedir. Sin llamar a nadie.</p></article>
+    <article class="parada tarj" data-lado="izq"><h2>Se cobra en la caja</h2><p>Con el precio correcto, la forma de pago que sea y el comprobante listo para enviarse por WhatsApp.</p></article>
+    <article class="parada tarj" data-lado="der"><h2>Se descuenta en la bodega</h2><p>Cada talla, color o pieza baja sola. Sabes qué pedir antes de que falte.</p></article>
+    <article class="parada tarj" data-lado="izq"><h2>Se actualiza en tu tienda en línea</h2><p>Nadie compra algo que ya se vendió en el mostrador.</p></article>
+    <article class="parada tarj" data-lado="der"><h2>Y tú lo ves donde estés</h2><p>Cuánto se vendió, qué se mueve más y qué hay que pedir. Sin llamar a nadie.</p></article>
     <p class="aviso-datos">Los datos del papel son de ejemplo</p>
   </div>
 </section>
@@ -64,7 +64,7 @@
       <img class="lap" src="img/vales-inicio.webp" width="1600" height="1000" alt="Portada de la tienda en línea de Vale's Store" loading="lazy">
       <img class="cel" src="img/vales-m-producto.webp" width="640" height="1385" alt="Ficha de una prenda de Vale's Store en un celular" loading="lazy">
     </div>
-    <div class="destacado-texto"><h2 id="t-vales">Vale's Store</h2><p>Dos tiendas de ropa en Chimaltenango y una tienda en línea que muestra lo que hay en cada una.</p><span class="boton">Leer el caso</span></div>
+    <div class="destacado-texto vidrio" data-liquido="70" data-velo="9"><h2 id="t-vales">Vale's Store</h2><p>Dos tiendas de ropa en Chimaltenango y una tienda en línea que muestra lo que hay en cada una.</p><span class="boton">Leer el caso</span></div>
   </a>
 </section>
 
@@ -82,19 +82,22 @@
 </section>
 
 <section class="probar" id="probar" aria-labelledby="titular">
+  <img class="cinta" src="img/cinta-giro.webp" alt="" loading="lazy">
   <div class="probar-texto">
     <h2 id="titular">Vendes un taladro y tu inventario ya lo sabe.</h2>
     <p>No te lo contamos: pruébalo. Elige tu negocio y haz una venta.</p>
     <fieldset class="rubros">
       <legend>Mira cómo se vería en tu negocio</legend>
-      <label><input type="radio" name="rubro" value="ferreteria" checked><span>Ferretería</span></label>
-      <label><input type="radio" name="rubro" value="boutique"><span>Boutique</span></label>
-      <label><input type="radio" name="rubro" value="cafeteria"><span>Cafetería</span></label>
-      <label><input type="radio" name="rubro" value="clinica"><span>Clínica</span></label>
+      <div class="riel vidrio">
+        <label><input type="radio" name="rubro" value="ferreteria" checked><span>Ferretería</span></label>
+        <label><input type="radio" name="rubro" value="boutique"><span>Boutique</span></label>
+        <label><input type="radio" name="rubro" value="cafeteria"><span>Cafetería</span></label>
+        <label><input type="radio" name="rubro" value="clinica"><span>Clínica</span></label>
+      </div>
     </fieldset>
   </div>
   <div class="demo" role="group" aria-label="Demostración interactiva con datos de ejemplo">
-    <div class="caja">
+    <div class="caja vidrio">
       <div class="caja-cabeza"><strong id="caja-nombre">Caja</strong><span>Datos de ejemplo</span></div>
       <p class="caja-guia">Toca lo que quieras vender y cobra.</p>
       <ul class="productos" id="productos"></ul>
@@ -104,7 +107,7 @@
       <div class="ranura"></div>
       <div class="papel" id="papel" aria-live="polite"></div>
     </div>
-    <div class="movil">
+    <div class="movil vidrio">
       <strong id="movil-titulo">Tu tienda en línea</strong>
       <ul id="existencias"></ul>
       <div class="dia"><span>Vendido hoy</span><output id="dia">Q0.00</output></div>
@@ -116,13 +119,14 @@
   <h2 id="t-video">Un minuto para ver lo que construimos</h2>
   <div class="cine-marco">
     <video id="video" controls playsinline preload="none" poster="demo-poster.jpg"><source src="demo.mp4" type="video/mp4"></video>
-    <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Ver video con sonido</button>
+    <button class="play vidrio" data-liquido="50" data-velo="5" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Ver video con sonido</button>
   </div>
 </section>
 
 <section class="servicios" id="servicios" aria-labelledby="t-serv">
+  <img class="cinta" src="img/cinta-doblez.webp" alt="" loading="lazy">
   <div><h2 id="t-serv">Qué podemos hacer por ti</h2><p>Trabajamos con Kotlin, React, React Native, Next.js, Node.js, .NET, PostgreSQL, SQL Server, Supabase y Cloudflare. Elegimos según tu negocio, no al revés.</p></div>
-  <div class="lista">
+  <div class="lista vidrio">
     <details name="serv" open><summary>Aplicaciones web</summary><p>Paneles, portales de clientes y tiendas en línea que se abren desde cualquier navegador.</p></details>
     <details name="serv"><summary>Apps móviles</summary><p>Para teléfono y tableta, con escáner, cámara y trabajo sin conexión cuando tu operación lo necesita.</p></details>
     <details name="serv"><summary>Sistemas empresariales</summary><p>Ventas, inventario, gastos, usuarios y permisos en un solo lugar, con la forma de trabajar de tu equipo.</p></details>
@@ -133,15 +137,17 @@
 </section>
 <section class="proceso" id="proceso" aria-labelledby="t-proc">
   <h2 id="t-proc">De la primera plática a tu sistema en marcha</h2>
+  <div class="tubo" aria-hidden="true"><i></i></div>
   <ol>
-    <li><h3>Escuchamos</h3><p>Entendemos cómo trabajas hoy y qué te quita tiempo.</p></li>
-    <li><h3>Diseñamos</h3><p>Ves la propuesta con alcance, plazos y costo antes de programar.</p></li>
-    <li><h3>Desarrollamos</h3><p>Entregamos por partes para que pruebes avances reales.</p></li>
-    <li><h3>Entregamos</h3><p>Instalamos, capacitamos a tu equipo y damos soporte.</p></li>
+    <li class="vidrio"><h3>Escuchamos</h3><p>Entendemos cómo trabajas hoy y qué te quita tiempo.</p></li>
+    <li class="vidrio"><h3>Diseñamos</h3><p>Ves la propuesta con alcance, plazos y costo antes de programar.</p></li>
+    <li class="vidrio"><h3>Desarrollamos</h3><p>Entregamos por partes para que pruebes avances reales.</p></li>
+    <li class="vidrio"><h3>Entregamos</h3><p>Instalamos, capacitamos a tu equipo y damos soporte.</p></li>
   </ol>
 </section>
 <section class="cotizar" id="cotizar" aria-labelledby="t-cot">
-  <div class="cot-form">
+  <img class="cinta" src="img/cinta-giro2.webp" alt="" loading="lazy">
+  <div class="cot-form vidrio">
     <h2 id="t-cot">Arma tu sistema</h2>
     <p id="cot-intro">Marca lo que necesitas. Te respondemos en menos de 24 horas, sin compromiso.</p>
     <form id="form" action="https://formsubmit.co/kh2905495@gmail.com" method="POST">

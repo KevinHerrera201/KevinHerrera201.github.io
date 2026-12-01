@@ -3,8 +3,11 @@ import {
   Mesh, DirectionalLight, HemisphereLight, Vector3, DoubleSide, SRGBColorSpace, PCFShadowMap, NoToneMapping
 } from 'three';
 import { pintar } from './papel.js';
+import { vidrio } from './vidrio3d.js';
 
 const ANCHO = 3.3, PASO = 0.05, COLS = 8;
+// Qué mira la lente en cada parada: altura en el papel, desvío lateral y tamaño (en anchos de papel).
+const FOCOS = [[0.464, 0, 0.62, 0.125], [0.532, 0, 0.64, 0.175], [0.3, 0.5, 0.32, 0.22], [0.69, 0, 0.62, 0.13], [0.307, 0, 0.64, 0.21]];
 const suave = t => t * t * (3 - 2 * t);
 const entre = (a, b, t) => a + (b - a) * t;
 const limitar = t => Math.min(1, Math.max(0, t));
@@ -76,33 +79,35 @@ function malla(filas, b, textura, u) {
     sh.vertexShader = 'uniform float uT;attribute float aS;varying float vS;\n' + sh.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nvS=aS;transformed+=objectNormal*(sin(aS*.85-uT*1.1)*.07+sin(aS*.3+uT*.6)*.06);');
     sh.fragmentShader = 'uniform float uSale;varying float vS;\n' + sh.fragmentShader.replace('#include <map_fragment>',
-      'if(vS>uSale+sin(vMapUv.x*94.)*.07)discard;\n#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=vec3(.80,.86,.97);');
+      'if(vS>uSale+sin(vMapUv.x*94.)*.07)discard;\n#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=vec3(.86,.88,.90);');
   };
   const me = new Mesh(g, m);
   me.castShadow = me.receiveShadow = true;
   return me;
 }
 
-export async function iniciar(lienzo, { movil, quieto }) {
+export async function iniciar(lienzo, { movil, quieto, barra, tarjeta }) {
   await Promise.all(['400 40px Archivo', '800 40px Archivo'].map(f => document.fonts.load(f, 'Aá0')));
-  const r = new WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  r.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.5 : 1.75));
+  const r = new WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: 'high-performance' });
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   r.outputColorSpace = SRGBColorSpace;
   r.toneMapping = NoToneMapping;
   r.shadowMap.enabled = !movil;
   r.shadowMap.type = PCFShadowMap;
 
   const escena = new Scene(), cam = new PerspectiveCamera(34, 1, 0.1, 80);
-  escena.add(new HemisphereLight(0xffffff, 0xb9cbf2, 2.1));
-  const sol = new DirectionalLight(0xffffff, 1.9);
+  escena.add(new HemisphereLight(0xffffff, 0xcfd6de, 2.2));
+  const sol = new DirectionalLight(0xfffaf2, 1.95);
   sol.castShadow = !movil;
   sol.shadow.mapSize.set(1536, 1536);
   Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 11, bottom: -11, near: 1, far: 40 });
-  sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.05; sol.shadow.radius = 5;
+  sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.05; sol.shadow.radius = 5; sol.shadow.intensity = 0.55;
   escena.add(sol, sol.target);
 
   const { filas, bloques } = construir(), u = { t: { value: 0 }, sale: { value: 0 } };
-  const total = filas.at(-1).s, px = movil ? 512 : 768, paradas = [];
+  const total = filas.at(-1).s, px = movil ? 512 : 768, paradas = [], focos = [], gl = vidrio(r, movil);
+  escena.add(gl.mallaFondo);
+  let focoBajo;
   const aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
   for (const b of bloques) {
     const c = document.createElement('canvas');
@@ -111,7 +116,12 @@ export async function iniciar(lienzo, { movil, quieto }) {
     const tx = new CanvasTexture(c);
     tx.colorSpace = SRGBColorSpace; tx.anisotropy = aniso;
     escena.add(malla(filas, b, tx, u));
-    if (b.papel) paradas.push(filas[Math.round((b.ini + b.fin) / 2)].p.clone());
+    if (b.papel) {
+      const [v, l] = FOCOS[paradas.length], f = filas[Math.round(b.ini + (b.fin - b.ini) * v)];
+      focos.push({ p: f.p.clone().addScaledVector(f.w, l * ANCHO / 2), w: f.w.clone() });
+      if (!paradas.length) { const k = filas[Math.round(b.ini + (b.fin - b.ini) * 0.464)]; focoBajo = { p: k.p.clone(), w: k.w.clone() }; }
+      paradas.push(filas[Math.round((b.ini + b.fin) / 2)].p.clone());
+    }
   }
 
   let ancho = 0, alto = 0, meta = 0, actual = 0, mx = 0, my = 0, sx = 0, sy = 0, activo = true, pedido = 0, inicio = 0;
@@ -120,8 +130,36 @@ export async function iniciar(lienzo, { movil, quieto }) {
     ancho = lienzo.clientWidth; alto = lienzo.clientHeight;
     if (!ancho || !alto) return;
     r.setSize(ancho, alto, false);
-    cam.aspect = ancho / alto; cam.updateProjectionMatrix();
+    cam.aspect = ancho / alto; cam.updateProjectionMatrix(); gl.medir(ancho, alto);
   };
+
+  // La lente es un resorte: persigue su foco (o el mouse si está sobre el papel) y se estira al moverse.
+  const L = { x: 0, y: 0, vx: 0, vy: 0, w: 60, h: 60, gx: 0, gy: 0, listo: false }, v1 = new Vector3(), v2 = new Vector3();
+  let tx = 0, ty = 0, uso = -9, pt = 0;
+  const aPx = (v, o) => { o.copy(v).project(cam); o.x = (o.x + 1) / 2 * ancho; o.y = (1 - o.y) / 2 * alto; return o; };
+  const caja = (el, c) => { const b = el.getBoundingClientRect(); return [b.left - c.left + b.width / 2, b.top - c.top + b.height / 2, b.width / 2, b.height / 2]; };
+  function lente(p, t) {
+    const n = Math.round(p), bajo = !n && cam.aspect < 0.85, f = bajo ? focoBajo : focos[n], [fw, fh] = bajo ? [0.6, 0.11] : FOCOS[n].slice(2), U = gl.u;
+    aPx(f.p, v1); aPx(v2.copy(f.p).addScaledVector(f.w, ANCHO), v2);
+    const papel = Math.abs(v2.x - v1.x), mano = !movil && t - uso < 1.6 && Math.abs(tx - (v1.x - FOCOS[n][1] * papel / 2)) < papel * 0.75;
+    const viaje = limitar((Math.abs(p - n) - 0.16) / 0.3);
+    const dx = mano ? tx : v1.x + (quieto ? 0 : Math.sin(t * 0.7) * 4), dy = mano ? ty : v1.y + (quieto ? 0 : Math.cos(t * 0.9) * 5);
+    const r0 = papel * 0.2, ancho2 = (mano ? Math.max(0.26, fw * 0.8) : fw) * papel, alto2 = (mano ? Math.max(0.17, fh) : fh) * papel;
+    if (!L.listo || quieto) { Object.assign(L, { x: dx, y: dy, gx: dx, gy: dy, w: ancho2, h: alto2, listo: true }); }
+    L.vx = (L.vx + (dx - L.x) * 0.055) * 0.76; L.vy = (L.vy + (dy - L.y) * 0.055) * 0.76;
+    L.x += L.vx; L.y += L.vy; L.gx += (L.x - L.gx) * 0.085; L.gy += (L.y - L.gy) * 0.085;
+    const est = Math.min(26, Math.hypot(L.vx, L.vy) * 1.1), ux = Math.abs(L.vx) / (Math.abs(L.vx) + Math.abs(L.vy) + 0.01);
+    L.w += (entre(ancho2, r0, viaje) + est * (ux * 1.4 - 0.4) - L.w) * 0.11; L.h += (entre(alto2, r0, viaje) + est * (1 - ux * 1.4) - L.h) * 0.11;
+    U.lente.value.set(L.x, L.y, Math.max(24, L.w), Math.max(22, L.h));
+    U.gota.value.set(L.gx, L.gy, Math.min(L.w, L.h) * (0.3 + 0.36 * viaje), 0);
+    U.radios.value.x = Math.min(L.w, L.h);
+    U.pl.value = quieto ? 1 : limitar((t - 1.3) / 0.7);
+    U.luz.value.set(-0.55 - sx * 0.5, -0.83 + sy * 0.25).normalize();
+    const c = lienzo.getBoundingClientRect(), a = tarjeta();
+    if (a) U.tarj.value.set(...caja(a, c));
+    pt += ((a ? 1 : 0) - pt) * (quieto ? 1 : 0.14); U.pt.value = pt;
+    if (barra && barra.offsetParent) { U.barra.value.set(...caja(barra, c)); U.pb.value = 1; } else U.pb.value = 0;
+  }
 
   function camara(p) {
     const i = Math.min(paradas.length - 2, Math.floor(p)), f = suave(limitar((p - i - 0.18) / 0.64));
@@ -151,14 +189,15 @@ export async function iniciar(lienzo, { movil, quieto }) {
     sx += (mx - sx) * 0.05; sy += (my - sy) * 0.05;
     u.t.value = quieto ? 0 : t;
     u.sale.value = quieto ? total : Math.max(limitar((t - 0.15) / 1.5) * 21, actual > 0.01 || t > 1.7 ? total : 0);
-    camara(limitar(actual / (paradas.length - 1)) * (paradas.length - 1));
-    r.render(escena, cam);
+    const p = limitar(actual / (paradas.length - 1)) * (paradas.length - 1);
+    camara(p); cam.updateMatrixWorld(); gl.tono(p, quieto ? 0 : t); lente(p, t);
+    gl.pintar(escena, cam);
     if (activo && !quieto) pedir();
   }
   const pedir = () => { if (!pedido) pedido = requestAnimationFrame(cuadro); };
 
   new ResizeObserver(() => { medir(); pedir(); }).observe(lienzo);
-  if (!movil) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  if (!movil) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; const c = lienzo.getBoundingClientRect(); tx = e.clientX - c.left; ty = e.clientY - c.top; uso = inicio ? (performance.now() - inicio) / 1000 : -9; }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && activo) pedir(); });
   medir(); pedir();
   return {

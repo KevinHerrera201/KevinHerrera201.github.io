@@ -14,13 +14,13 @@ const ICONOS = {
 };
 const plural = (uno, varios) => n => n + ' ' + (n === 1 ? uno : varios);
 const RUBROS = {
-  ferreteria: { nombre: 'Ferretería', color: '#1D45B8', titular: 'Vendes un taladro y tu inventario ya lo sabe.', movil: 'Tu bodega', unidad: plural('unidad', 'unidades'),
+  ferreteria: { nombre: 'Ferretería', color: '#47627F', titular: 'Vendes un taladro y tu inventario ya lo sabe.', movil: 'Tu bodega', unidad: plural('unidad', 'unidades'),
     items: [['Taladro inalámbrico', 899, 8, 'taladro'], ['Cinta métrica 8 m', 75, 25, 'cinta'], ['Pintura, cubeta', 420, 12, 'bote']] },
-  boutique: { nombre: 'Boutique', color: '#9A1B5A', titular: 'Vendes una blusa y tu tienda en línea se actualiza.', movil: 'Tu tienda en línea', unidad: plural('prenda', 'prendas'),
+  boutique: { nombre: 'Boutique', color: '#7C5A6A', titular: 'Vendes una blusa y tu tienda en línea se actualiza.', movil: 'Tu tienda en línea', unidad: plural('prenda', 'prendas'),
     items: [['Blusa básica', 149, 14, 'blusa'], ['Jeans tiro alto', 289, 9, 'jeans'], ['Bolso tote', 259, 5, 'bolso']] },
-  cafeteria: { nombre: 'Cafetería', color: '#7A3C14', titular: 'Cobras un latte y tus existencias ya bajaron.', movil: 'Tu barra', unidad: plural('porción', 'porciones'),
+  cafeteria: { nombre: 'Cafetería', color: '#77624F', titular: 'Cobras un latte y tus existencias ya bajaron.', movil: 'Tu barra', unidad: plural('porción', 'porciones'),
     items: [['Latte', 28, 40, 'taza'], ['Frappé', 36, 22, 'frio'], ['Croissant', 20, 15, 'pan']] },
-  clinica: { nombre: 'Clínica', color: '#0B665E', titular: 'Agendas una cita y el médico ya la tiene en su día.', movil: 'La agenda de hoy', unidad: plural('cupo', 'cupos'),
+  clinica: { nombre: 'Clínica', color: '#4B6F68', titular: 'Agendas una cita y el médico ya la tiene en su día.', movil: 'La agenda de hoy', unidad: plural('cupo', 'cupos'),
     items: [['Consulta general', 200, 6, 'consulta'], ['Limpieza dental', 300, 4, 'diente'], ['Examen de la vista', 150, 5, 'ojo']] }
 };
 

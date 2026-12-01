@@ -1,5 +1,5 @@
 // Lo que va impreso en cada tramo del papel. Todo son datos de ejemplo.
-const TINTA = '#15245A', CLARO = '#5C6A96', LINEA = '#C9D3EC', SOL = '#FFD23F';
+const TINTA = '#1B2433', CLARO = '#66717F', LINEA = '#CBD2D9', SOL = '#E8DDBF';
 const MARCA = ['M55 224V94A51 51 0 0 1 106 43H266C313 43 354 85 354 130C354 165 337 196 303 228C269 260 215 285.5 162 285.5',
   'M58.5 346C58.5 273.5 134.5 201 221.5 201C300 201 368.5 244.5 368.5 312C368.5 361 330 411 267.5 411H97A38.5 38.5 0 0 1 58.5 372.5Z', 'M453.5 104.5 570 226 451 352'];
 
@@ -56,7 +56,7 @@ export function pintar(lienzo, tipo) {
   } else if (tipo === 'tienda') {
     texto('Tu tienda en línea', M, 190, 70, { peso: 800 });
     texto('Lo que ve tu clienta ahora mismo', M, 256, 42, { color: CLARO });
-    c.fillStyle = '#E6EDFB'; c.beginPath(); c.roundRect(M, 310, W - 2 * M, 560, 34); c.fill();
+    c.fillStyle = '#E9EDF0'; c.beginPath(); c.roundRect(M, 310, W - 2 * M, 560, 34); c.fill();
     c.save(); c.translate(W / 2 - 190, 396); c.scale(8, 8); c.strokeStyle = TINTA; c.lineWidth = 1.5; c.lineJoin = 'round'; c.stroke(new Path2D('m16 8-10 7 4 8 5-3v20h18V20l5 3 4-8-10-7c-3 5-13 5-16 0z')); c.restore();
     texto('Blusa básica', M, 970, 52, { peso: 700 }); texto('Q149.00', W - M, 970, 52, { peso: 700, al: 'right' });
     ['S', 'M', 'L'].forEach((t, i) => { const x = M + i * 132; c.lineWidth = 4; c.strokeStyle = TINTA; c.fillStyle = i === 1 ? TINTA : '#fff'; c.beginPath(); c.roundRect(x, 1016, 108, 92, 18); c.fill(); c.stroke(); texto(t, x + 54, 1080, 50, { peso: 600, al: 'center', color: i === 1 ? '#fff' : TINTA }); });
@@ -78,8 +78,8 @@ export function pintar(lienzo, tipo) {
     barras(1440, 110);
   } else {
     for (let y = 110, i = 0; y < H - 90; y += 250, i++) {
-      if (i % 3 === 1) marca(W / 2 - 107, y - 10, 0.35, '#B9C6E6');
-      else { par('KALB Dev', 'Q0.00', y + 60, 44, { color: '#A9B7DB' }); raya(y + 120); }
+      if (i % 3 === 1) marca(W / 2 - 107, y - 10, 0.35, '#C4CBD2');
+      else { par('KALB Dev', 'Q0.00', y + 60, 44, { color: '#B4BDC6' }); raya(y + 120); }
     }
   }
 }

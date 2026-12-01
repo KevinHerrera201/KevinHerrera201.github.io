@@ -1,5 +1,6 @@
 import Lenis from 'lenis';
 import { caja } from './caja.js';
+import { liquido } from './liquido.js';
 
 // Testimonios: solo citas reales y con permiso. La sección aparece sola cuando hay al menos una.
 // { cita: "Lo que dijo", nombre: "Nombre", negocio: "Negocio" }
@@ -28,8 +29,7 @@ if (fino && !quieto) {
 // El recorrido de la venta
 const viaje = $('.viaje');
 if (viaje) {
-  const lienzo = $('#papel3d'), paradas = $$('.parada'), fondos = $$('.fondos i'), N = paradas.length;
-  const COLORES = ['#1D45B8', '#14318A', '#FFD23F', '#CDDAFF', '#1D45B8'];
+  const lienzo = $('#papel3d'), paradas = $$('.parada'), N = paradas.length;
   let escena, ultima = null;
   const actualizar = () => {
     const r = viaje.getBoundingClientRect(), p = limitar(-r.top / (r.height - innerHeight)) * (N - 1), n = Math.round(p), quietoEn = Math.abs(p - n) < 0.27 ? n : -1;
@@ -37,8 +37,6 @@ if (viaje) {
     if (n + quietoEn * 10 === ultima) return;
     ultima = n + quietoEn * 10;
     paradas.forEach((e, i) => { e.classList.toggle('activa', i === quietoEn); e.classList.toggle('antes', i < p); e.inert = i !== n; });
-    fondos.forEach((f, i) => i && f.classList.toggle('pasa', i <= n));
-    $('.viaje-fijo').style.setProperty('--f', COLORES[n]);
     $('.viaje-fijo').dataset.n = n;
   };
   const sin3d = () => { document.documentElement.classList.add('sin3d'); removeEventListener('scroll', actualizar); paradas.forEach(e => { e.inert = false; }); };
@@ -49,9 +47,9 @@ if (viaje) {
   if (!prueba) sin3d();
   else {
     prueba.getExtension('WEBGL_lose_context')?.loseContext();
-    import('./escena.js').then(m => m.iniciar(lienzo, { movil: innerWidth < 900 || !fino, quieto })).then(e => {
+    import('./escena.js').then(m => m.iniciar(lienzo, { movil: innerWidth < 900 || !fino, quieto, barra: $('.menu'), tarjeta: () => $('.parada.tarj.activa') })).then(e => {
       escena = e;
-      lienzo.classList.add('lista');
+      lienzo.classList.add('pintado');
       ultima = null; actualizar();
       new IntersectionObserver(([x]) => escena.activar(x.isIntersecting)).observe(viaje);
       lienzo.addEventListener('webglcontextlost', ev => { ev.preventDefault(); escena.activar(false); sin3d(); });
@@ -69,14 +67,13 @@ if (gran && !quieto) {
   addEventListener('scroll', leer, { passive: true }); leer();
 }
 
-// Barra: se esconde al bajar, vuelve al subir y toma el tono de lo que tiene debajo
-const barra = $('.barra'), CLAROS = '.declara,.indice,.servicios,.proceso,.voces,.c-portada,.c-texto,.c-ancha,.c-par,.destacado';
+// Barra: se esconde al bajar y vuelve al subir; sobre fondo oscuro cambia de tinta
+const barra = $('.barra');
 let antes = scrollY;
 const pintarBarra = () => {
-  const d = document.elementsFromPoint(innerWidth / 2, 36).find(e => !barra.contains(e) && e.closest('main,footer'));
-  const v = d?.closest('.viaje-fijo');
-  barra.classList.toggle('sobre3d', !!v);
-  barra.dataset.tono = d?.closest(CLAROS) || (v && +v.dataset.n % 4 >= 2) ? 'oscuro' : 'claro';
+  const d = document.elementsFromPoint(innerWidth / 2, 36).find(e => !barra.contains(e) && e.closest('main,footer')), v = d?.closest('.viaje-fijo');
+  barra.classList.toggle('sobre3d', !!v && !document.documentElement.classList.contains('sin3d'));
+  barra.dataset.tono = d?.closest('footer,.c-celulares,.c-fin') || v?.dataset.n === '4' ? 'claro' : 'oscuro';
   if (Math.abs(scrollY - antes) > 6) { barra.classList.toggle('oculta', scrollY > antes && scrollY > innerHeight * 0.6 && !barra.contains(document.activeElement)); antes = scrollY; }
 };
 addEventListener('scroll', pintarBarra, { passive: true });
@@ -136,4 +133,22 @@ if ($('#productos')) {
     $('#gracias').hidden = false; $('#gracias').focus();
   };
   addEventListener('hashchange', gracias); gracias();
+}
+
+// La cinta también pasa por detrás de las secciones de abajo, a otra velocidad que el contenido
+const cintas = $$('.cinta');
+if (cintas.length && !quieto) {
+  const mover = () => cintas.forEach(c => { const r = c.parentElement.getBoundingClientRect(); if (r.bottom > -300 && r.top < innerHeight + 300) c.style.transform = `translateY(${(innerHeight / 2 - r.top - r.height / 2) * -0.16}px)`; });
+  addEventListener('scroll', mover, { passive: true }); mover();
+}
+
+liquido(fino && !quieto);
+
+// Selector de rubro: una gota de vidrio se desliza hasta la opción elegida
+const rubros = $('.rubros .riel');
+if (rubros) {
+  const gota = rubros.appendChild(Object.assign(document.createElement('i'), { className: 'gota' }));
+  const mover = () => { const e = rubros.querySelector('input:checked + span'); if (e) Object.assign(gota.style, { width: e.offsetWidth + 'px', height: e.offsetHeight + 'px', translate: `${e.parentElement.offsetLeft}px ${e.parentElement.offsetTop}px` }); };
+  rubros.addEventListener('change', mover);
+  new ResizeObserver(mover).observe(rubros);
 }
